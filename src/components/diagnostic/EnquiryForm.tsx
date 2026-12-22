@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState } from "react";
 
 interface EnquiryFormProps {
   issueZoneId: string;
@@ -30,7 +30,7 @@ export default function EnquiryForm({
   const [error, setError] = useState("");
   const fileInput = useRef<HTMLInputElement>(null);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: { preventDefault(): void; currentTarget: HTMLFormElement }) {
     event.preventDefault();
     setError("");
     setResult(null);

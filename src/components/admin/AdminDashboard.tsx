@@ -114,7 +114,7 @@ export default function AdminDashboard() {
     return matchesStatus && matchesSearch;
   }), [enquiries, filter, search]);
 
-  async function handleLogin(event: React.FormEvent<HTMLFormElement>) {
+  async function handleLogin(event: { preventDefault(): void; currentTarget: HTMLFormElement }) {
     event.preventDefault();
     if (!client) return;
     setLoading(true);
