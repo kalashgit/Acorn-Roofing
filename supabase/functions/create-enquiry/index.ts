@@ -139,36 +139,41 @@ Deno.serve(async (request) => {
   let notificationError: string | null = null;
 
   if (recipient && from && resendKey) {
-    const emailResponse = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from,
-        to: [recipient],
-        subject: `New Acorn Roofing enquiry — ${enquiry.reference}`,
-        text: [
-          `Reference: ${enquiry.reference}`,
-          `Name: ${name}`,
-          `Email: ${email}`,
-          `Phone: ${phone}`,
-          `Address: ${address}`,
-          `Postcode: ${postcode || "Not supplied"}`,
-          `Property: ${propertyType}`,
-          `Issue: ${issueZoneId} — ${issueName}`,
-          `Urgency: ${urgency}`,
-          `Message: ${message || "No additional message"}`,
-          `Photos uploaded: ${files.length - photoErrors.length}`,
-        ].join("\n"),
-        html: `<h2>New roofing enquiry: ${escapeText(enquiry.reference)}</h2><p><strong>${escapeText(name)}</strong></p><p>${escapeText(email)} · ${escapeText(phone)}</p><p>${escapeText(address)} · ${escapeText(postcode)}</p><p>${escapeText(propertyType)} · ${escapeText(issueZoneId)} — ${escapeText(issueName)}</p><p>Urgency: ${escapeText(urgency)}</p><p>${escapeText(message || "No additional message")}</p>`,
-      }),
-    });
-    const emailPayload = await emailResponse.json().catch(() => ({}));
-    if (emailResponse.ok) {
-      emailStatus = "sent";
-      providerMessageId = typeof emailPayload.id === "string" ? emailPayload.id : null;
-    } else {
+    try {
+      const emailResponse = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from,
+          to: [recipient],
+          subject: `New Acorn Roofing enquiry — ${enquiry.reference}`,
+          text: [
+            `Reference: ${enquiry.reference}`,
+            `Name: ${name}`,
+            `Email: ${email}`,
+            `Phone: ${phone}`,
+            `Address: ${address}`,
+            `Postcode: ${postcode || "Not supplied"}`,
+            `Property: ${propertyType}`,
+            `Issue: ${issueZoneId} — ${issueName}`,
+            `Urgency: ${urgency}`,
+            `Message: ${message || "No additional message"}`,
+            `Photos uploaded: ${files.length - photoErrors.length}`,
+          ].join("\\n"),
+          html: `<h2>New roofing enquiry: ${escapeText(enquiry.reference)}</h2><p><strong>${escapeText(name)}</strong></p><p>${escapeText(email)} · ${escapeText(phone)}</p><p>${escapeText(address)} · ${escapeText(postcode)}</p><p>${escapeText(propertyType)} · ${escapeText(issueZoneId)} — ${escapeText(issueName)}</p><p>Urgency: ${escapeText(urgency)}</p><p>${escapeText(message || "No additional message")}</p>`,
+        }),
+      });
+      const emailPayload = await emailResponse.json().catch(() => ({}));
+      if (emailResponse.ok) {
+        emailStatus = "sent";
+        providerMessageId = typeof emailPayload.id === "string" ? emailPayload.id : null;
+      } else {
+        emailStatus = "failed";
+        notificationError = typeof emailPayload.message === "string" ? emailPayload.message.slice(0, 500) : "Email provider rejected the request.";
+      }
+    } catch (error) {
       emailStatus = "failed";
-      notificationError = typeof emailPayload.message === "string" ? emailPayload.message.slice(0, 500) : "Email provider rejected the request.";
+      notificationError = error instanceof Error ? error.message.slice(0, 500) : "Email provider request failed.";
     }
   }
 
