@@ -5,8 +5,9 @@ A conversion-focused roofing diagnostic and enquiry platform for Acorn Roofing.
 ## Stack
 - Astro + React + TypeScript
 - Tailwind CSS v4 through the Vite plugin
-- Supabase planned for PostgreSQL, Auth and private photo storage
-- Vercel planned for deployment
+- Supabase PostgreSQL, private Storage and Edge Functions
+- Resend email notification adapter
+- Vercel planned for static-site hosting
 
 ## Development
 Requirements: Node.js 20.19+ or 22.12+ and npm.
@@ -22,17 +23,35 @@ Production build and type checks:
 npm run build
 ```
 
-## Environment
-Copy `.env.example` to `.env` when Supabase integration is configured. Do not commit credentials. The Supabase service-role key must remain server-side and must never be exposed to browser code.
+## Stage 3 setup
+1. Create a Supabase project.
+2. Run `supabase/migrations/202612230001_stage3_enquiries.sql` in the Supabase SQL Editor.
+3. Deploy the `create-enquiry` Edge Function from `supabase/functions/create-enquiry`.
+4. Add the public project URL and anon key to the hosting provider's build environment as `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_ANON_KEY`.
+5. Add `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `ENQUIRY_NOTIFICATION_TO`, `EMAIL_FROM` and optionally `SITE_ORIGIN` as Edge Function secrets. Never put service-role or Resend keys in browser variables or Git.
+6. Set `SITE_ORIGIN` to the exact production origin to restrict browser CORS.
+
+The service-role key bypasses RLS and must remain exclusively in Supabase Edge Function secrets. The photo bucket is private. Enquiry inserts and photo uploads are performed by the Edge Function; anonymous browser clients have no direct table write policy.
+
+## Admin provisioning
+Create the intended admin user through Supabase Auth, then promote that user's UUID in the SQL Editor:
+
+```sql
+insert into public.profiles (id, role)
+values ('YOUR_AUTH_USER_UUID', 'admin')
+on conflict (id) do update set role = 'admin';
+```
+
+Do not expose the admin UUID or customer data in public source. Admin dashboard and signed-photo access are a subsequent implementation task.
 
 ## Implementation stages
-1. **Foundation** — framework, design tokens, page shell, project conventions and ledger.
-2. **Diagnostic engine** — accessible interactive SVG, central diagnostic records, live panel and triage state.
-3. **Enquiry and administration** — Supabase schema/RLS, private uploads, references, notifications and protected admin.
-4. **Verification and deployment** — functional, accessibility, responsive, security and production checks.
+1. **Foundation** — framework, design tokens, page shell and project conventions.
+2. **Diagnostic engine** — accessible interactive SVG, diagnostic records, live panel and triage state.
+3. **Enquiry capture** — validated submissions, private photo uploads, unique references, status history, notification audit and admin RLS foundation.
+4. **Administration and verification** — protected dashboard, notification retry, signed photo access, accessibility, responsive and production checks.
 
 ## Source-of-truth constraints
-The supplied Acorn Roofing specification is the product brief. Proposed diagnostic wording and urgency mappings must be reviewed before being represented as definitive technical advice. Do not invent prices, appointments, guarantees, accreditations, customer reviews or company details.
+The supplied Acorn Roofing specification is the product brief. Proposed diagnostic wording and urgency mappings require approval from a roofing professional. Do not invent prices, appointments, guarantees, accreditations, customer reviews or company details.
 
 ## Repository security
-This repository was found to be public during initial setup. Change it to **Private** in GitHub Settings before adding confidential material. Never commit customer information, credentials, private photographs or production exports.
+The repository is intentionally public for development access. Do not commit customer information, credentials, private photographs, production exports or other confidential material.

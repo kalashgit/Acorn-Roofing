@@ -3,7 +3,25 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "scripts": {"dev":"astro dev","build":"astro check && astro build","preview":"astro preview","check":"astro check"},
-  "dependencies": {"@astrojs/react":"^4.3.0","astro":"^5.15.0","react":"^19.1.0","react-dom":"^19.1.0"},
-  "devDependencies": {"@astrojs/check":"^0.9.4","@tailwindcss/vite":"^4.1.13","@types/react":"^19.1.0","@types/react-dom":"^19.1.0","tailwindcss":"^4.1.13","typescript":"^5.9.2"}
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "supabase:types": "supabase gen types typescript --project-id $SUPABASE_PROJECT_ID > src/lib/database.types.ts"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.3.0",
+    "astro": "^5.15.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@tailwindcss/vite": "^4.1.13",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "tailwindcss": "^4.1.13",
+    "typescript": "^5.9.2"
+  }
 }

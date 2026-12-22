@@ -1,4 +1,5 @@
 import { useMemo, useReducer, useRef } from "react";
+import EnquiryForm from "./EnquiryForm";
 import {
   DIAGNOSTIC_NODES,
   PROPERTY_TYPES,
@@ -268,6 +269,14 @@ export default function DiagnosticExperience() {
           </aside>
         </div>
       </section>
+
+      <EnquiryForm
+        issueZoneId={selectedNode.id}
+        issueName={selectedNode.name}
+        propertyType={state.propertyType}
+        urgency={state.urgency}
+        postcode={state.postcode}
+      />
 
       <div className="mobile-action-bar" aria-label="Quick actions">
         <a href="tel:+441634778933">CALL 24H</a>
