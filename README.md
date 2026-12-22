@@ -42,7 +42,7 @@ values ('YOUR_AUTH_USER_UUID', 'admin')
 on conflict (id) do update set role = 'admin';
 ```
 
-Do not expose the admin UUID or customer data in public source. Admin dashboard and signed-photo access are a subsequent implementation task.
+Do not expose the admin UUID or customer data in public source. The `/admin` route uses Supabase Auth, checks the `profiles.role` value and relies on database RLS. Private photos are opened through five-minute signed URLs. The retry-notification Edge Function independently verifies the JWT and admin role.
 
 ## Implementation stages
 1. **Foundation** — framework, design tokens, page shell and project conventions.
@@ -55,3 +55,11 @@ The supplied Acorn Roofing specification is the product brief. Proposed diagnost
 
 ## Repository security
 The repository is intentionally public for development access. Do not commit customer information, credentials, private photographs, production exports or other confidential material.
+
+## Stage 4 — Admin control room
+- Visit `/admin` after deploying the site and configuring the public Supabase URL and anon key.
+- Create an administrator through Supabase Auth, then promote the account in `public.profiles` using the SQL above.
+- Apply `supabase/migrations/202612230002_stage4_admin.sql` after the Stage 3 migration.
+- Deploy `supabase/functions/admin-retry-notification` to enable email retry from an enquiry record.
+- Admin users can search/filter enquiries, inspect customer details, change statuses, open short-lived signed photo URLs and retry email notifications.
+- The dashboard does not bypass RLS; all records remain protected by the database policies.
