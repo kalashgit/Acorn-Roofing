@@ -158,8 +158,13 @@ export default function AdminDashboard() {
       setLoading(false);
       return;
     }
+    const { data: userData } = await client.auth.getUser();
     const { error: historyError } = await client.from("enquiry_status_history").insert({
-      enquiry_id: selected.id, previous_status: previousStatus, new_status: nextStatus, note: "Status updated in admin dashboard.",
+      enquiry_id: selected.id,
+      previous_status: previousStatus,
+      new_status: nextStatus,
+      changed_by: userData.user?.id ?? null,
+      note: "Status updated in admin dashboard.",
     });
     if (historyError) setError(`Status saved, but history entry failed: ${historyError.message}`);
     const updated = { ...selected, status: nextStatus };

@@ -159,7 +159,7 @@ Deno.serve(async (request) => {
             `Urgency: ${urgency}`,
             `Message: ${message || "No additional message"}`,
             `Photos uploaded: ${files.length - photoErrors.length}`,
-          ].join("\\n"),
+          ].join("\n"),
           html: `<h2>New roofing enquiry: ${escapeText(enquiry.reference)}</h2><p><strong>${escapeText(name)}</strong></p><p>${escapeText(email)} · ${escapeText(phone)}</p><p>${escapeText(address)} · ${escapeText(postcode)}</p><p>${escapeText(propertyType)} · ${escapeText(issueZoneId)} — ${escapeText(issueName)}</p><p>Urgency: ${escapeText(urgency)}</p><p>${escapeText(message || "No additional message")}</p>`,
         }),
       });
