@@ -1,43 +1,40 @@
 # Development Ledger
 
 ## Current stage
-Stage 1 — Architecture and project foundation.
+Stage 2 — Interactive SVG and diagnostic engine.
 
 ## Completed
-- Confirmed dedicated repository: `kalashgit/Acorn-Roofing`.
-- Confirmed repository was initially empty apart from its README.
-- Created implementation branch: `feat/stage-1-foundation`.
-- Selected Astro, React, TypeScript and Tailwind CSS v4.
-- Established project scripts, strict TypeScript configuration and environment-variable boundary.
-- Established initial design tokens and semantic page shell.
-- Recorded Supabase, privacy and source-approval constraints.
+- Stage 1 foundation committed on `feat/stage-1-foundation`.
+- Added one central `DIAGNOSTIC_NODES` source of truth for all five zones.
+- Added accessible interactive SVG using the specified viewBox and exact hotspot coordinates.
+- Added keyboard-operable diagnostic hotspots, selected states, leader labels and Zone 05 leak animation.
+- Added live diagnostic panel with warning signs, proposed inspection protocol and dispatch category.
+- Added connected property, issue, urgency and postcode selectors.
+- Added dynamic scope summary.
+- Added mobile CALL 24H / FLAG LEAK bar; FLAG LEAK selects Zone 05 and Active Leak (ASAP).
+- Added reduced-motion handling and responsive layouts.
 
-## Files added
-- `package.json`
-- `astro.config.mjs`
-- `tsconfig.json`
-- `.gitignore`
-- `.env.example`
-- `README.md`
-- `DEVELOPMENT_LEDGER.md`
-- `src/styles/global.css`
-- `src/layouts/BaseLayout.astro`
-- `src/pages/index.astro`
-- `public/robots.txt`
-- `public/favicon.svg`
+## Files added or changed
+- Added `src/data/diagnostic-nodes.ts`.
+- Added `src/components/diagnostic/DiagnosticExperience.tsx`.
+- Updated `src/pages/index.astro`.
+- Updated `src/styles/global.css`.
+- Updated this ledger.
+
+## Technical content status
+The supplied brief specifies zone names and coordinates but does not include the full five diagnostic records. Descriptions, warning signs, protocols and dispatch categories are proposed working copy and explicitly marked for professional approval. They must not be treated as a definitive diagnosis or guaranteed dispatch time.
 
 ## Tests performed
-- Repository metadata and default branch inspected through GitHub.
-- Supplied Acorn Roofing specification retrieved and reviewed.
-- No dependency installation, local build, browser test, database test or deployment test has been run.
+- GitHub branch and Stage 1 files inspected.
+- Stage 2 files committed and fetched back for existence verification.
+- No npm install, TypeScript check, production build, browser interaction test or device test has been run.
 
 ## Outstanding
-- Repository visibility is currently Public; change it to Private before adding confidential material.
-- Confirm the five diagnostic records and urgency/dispatch mapping with a roofing professional.
-- Confirm notification provider and recipient address.
-- Create Supabase project and configure Auth, database, Storage and RLS.
-- Verify package versions and run `npm install`, `npm run check` and `npm run build` locally or in CI.
-- Confirm Vercel project and deployment environment.
+- Run dependency installation and `npm run check` / `npm run build`.
+- Test SVG hotspot pointer and keyboard interactions, selector synchronisation, action summary and mobile sticky actions at desktop/tablet/iPhone widths.
+- Confirm diagnostic technical content and urgency/dispatch mapping with a roofing professional.
+- Stage 3: Supabase schema/RLS, private photo uploads, enquiry submission, atomic reference generation, notification adapter and protected admin.
+- Confirm notification provider and recipient.
 
 ## Next task
-Complete Stage 1 review, then implement the single-source diagnostic data model and accessible interactive SVG in Stage 2.
+Run local/CI verification of Stage 2, then implement the real enquiry and backend workflow in Stage 3.

@@ -1,19 +1,18 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import DiagnosticExperience from "../components/diagnostic/DiagnosticExperience";
 ---
 <BaseLayout>
   <header class="utility-bar">
     <div class="site-shell utility-inner">
       <a class="brand" href="/" aria-label="Acorn Roofing home">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M3 11.5 12 4l9 7.5M6.5 10.5V20h11v-9.5M9.5 20v-5.8h5V20" stroke="#0F172A" stroke-width="1.5" stroke-linecap="square" />
-          </svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5M6.5 10.5V20h11v-9.5M9.5 20v-5.8h5V20" stroke="#0F172A" stroke-width="1.5" stroke-linecap="square" /></svg>
         </span>
         <span><span class="brand-name">ACORN ROOFING</span><span class="brand-sub">DIAGNOSTIC SYSTEM</span></span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#diagram">[01] DIAGRAM</a><a href="#triage">[02] TRIAGE</a><a href="#logs">[03] FIELD LOGS</a>
+        <a href="#diagnostic-heading">[01] DIAGRAM</a><a href="#triage-heading">[02] TRIAGE</a><a href="#logs">[03] LOGS</a>
       </nav>
       <div class="nav-meta"><span class="status-dot" aria-hidden="true"></span><span>MON–FRI 24H</span><span aria-hidden="true">/</span><a class="phone-link" href="tel:+441634778933">01634 778 933</a></div>
     </div>
@@ -24,13 +23,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <span class="eyebrow">ROOFING // DIAGNOSTIC &amp; ENQUIRY</span>
         <h1 id="hero-title">A clearer view of <span>what’s above.</span></h1>
         <p class="hero-copy">Identify the area of concern, understand the next step and give the roofing team the details needed to assess your project.</p>
-        <a class="primary-link" href="#diagram">EXPLORE THE ROOF DIAGNOSTIC <span aria-hidden="true">→</span></a>
+        <a class="primary-link" href="#diagnostic-heading">EXPLORE THE ROOF DIAGNOSTIC <span aria-hidden="true">→</span></a>
       </div>
-      <div class="blueprint-frame" id="diagram">
+      <div class="blueprint-frame" aria-label="Architectural roof illustration">
         <span class="blueprint-label">FIG 01 / ROOF ASSEMBLY — SCHEMATIC</span>
         <svg class="blueprint-art" viewBox="0 0 620 390" role="img" aria-labelledby="roof-title roof-desc">
           <title id="roof-title">Architectural roof cross-section illustration</title>
-          <desc id="roof-desc">A schematic house elevation showing a pitched roof, chimney, flat roof extension and internal structure.</desc>
+          <desc id="roof-desc">A schematic house elevation showing a pitched roof, chimney, flat roof extension and interior structure.</desc>
           <g fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
             <path d="M80 190 290 62 500 190M98 190 290 76 482 190" stroke="#64748B" stroke-width="1.2" />
             <path d="M115 190V315H460V190M115 315H460M135 315V211H445V315" stroke="#64748B" stroke-width="1.2" />
@@ -40,17 +39,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <path d="M80 190H500M92 181H488M80 190 72 198M500 190 508 198" stroke="#64748B" stroke-width="1.2" />
             <path d="M115 315H460" stroke-dasharray="4 5" />
           </g>
-          <g fill="#F1F5F9" stroke="#0F172A" stroke-width="1.5">
-            <path d="M80 190 290 62 500 190 482 190 290 76 98 190Z" />
-            <path d="M340 92V38H385V120H374V49H351V99Z" />
-            <path d="M445 220H570V230H445Z" />
-          </g>
-          <g fill="#D97706" stroke="#fff" stroke-width="2">
-            <circle cx="290" cy="68" r="6" /><circle cx="357" cy="112" r="6" /><circle cx="540" cy="224" r="6" /><circle cx="465" cy="194" r="6" /><circle cx="290" cy="250" r="6" />
-          </g>
-          <g fill="#475569" font-family="monospace" font-size="9" letter-spacing="1.1">
-            <text x="298" y="58">RIDGE</text><text x="367" y="112">CHIMNEY</text><text x="540" y="212" text-anchor="middle">FLAT ROOF</text><text x="474" y="185">EAVES</text><text x="300" y="264">INTERIOR</text><text x="82" y="340">SECTION A—A</text><text x="535" y="340" text-anchor="end">NOT TO SCALE</text>
-          </g>
+          <g fill="#F1F5F9" stroke="#0F172A" stroke-width="1.5"><path d="M80 190 290 62 500 190 482 190 290 76 98 190Z" /><path d="M340 92V38H385V120H374V49H351V99Z" /><path d="M445 220H570V230H445Z" /></g>
+          <g fill="#D97706" stroke="#fff" stroke-width="2"><circle cx="290" cy="68" r="6" /><circle cx="357" cy="112" r="6" /><circle cx="540" cy="224" r="6" /><circle cx="465" cy="194" r="6" /><circle cx="290" cy="250" r="6" /></g>
+          <g fill="#475569" font-family="monospace" font-size="9" letter-spacing="1.1"><text x="298" y="58">RIDGE</text><text x="367" y="112">CHIMNEY</text><text x="540" y="212" text-anchor="middle">FLAT ROOF</text><text x="474" y="185">EAVES</text><text x="300" y="264">INTERIOR</text><text x="82" y="340">SECTION A—A</text><text x="535" y="340" text-anchor="end">NOT TO SCALE</text></g>
           <g stroke="#94A3B8" stroke-width="1" fill="none"><path d="M80 354H570M80 350V358M570 350V358M55 38V315M51 38H59M51 315H59" /></g>
         </svg>
         <div class="frame-footer"><span>AC / TECHNICAL SHEET 001</span><span>SCHEMATIC // 01:100</span></div>
@@ -61,9 +52,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <div class="info-cell"><span class="info-label">MONDAY – FRIDAY</span><span class="info-value">24 HOURS</span></div>
       <div class="info-cell"><span class="info-label">SATURDAY – SUNDAY</span><span class="info-value">08:00 – 17:00</span></div>
     </section>
-    <div class="foundation-note" id="triage">
-      <span>01 / FOUNDATION BUILD — INTERACTIVE DIAGNOSTIC MODULE IN IMPLEMENTATION</span>
-      <span id="logs">ACORN ROOFING // CUSTOMER ENQUIRY PLATFORM</span>
-    </div>
+    <DiagnosticExperience client:load />
+    <section class="field-logs" id="logs" aria-label="Field logs">
+      <div class="foundation-note"><span>03 / FIELD LOGS — VERIFIED PROJECT RECORDS TO BE ADDED</span><span>ACORN ROOFING // CUSTOMER ENQUIRY PLATFORM</span></div>
+    </section>
   </main>
 </BaseLayout>
