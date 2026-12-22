@@ -15,9 +15,12 @@ const json = (body: Record<string, unknown>, status = 200) =>
 const clean = (value: FormDataEntryValue | null, max: number) =>
   typeof value === "string" ? value.trim().slice(0, max) : "";
 
-const escapeText = (value: string) => value.replace(/[&<>"']/g, (character) => ({
-  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-})[character] ?? character);
+const escapeText = (value: string) => {
+  const entities: Record<string, string> = {
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  };
+  return value.replace(/[&<>"']/g, (character) => entities[character] ?? character);
+};
 
 async function fingerprint(value: string) {
   const bytes = new TextEncoder().encode(value);

@@ -1,6 +1,4 @@
 -- Acorn Roofing Stage 3: enquiries, private photos, admin access and notification audit.
-create extension if not exists pgcrypto with schema extensions;
-
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   role text not null default 'customer' check (role in ('customer', 'admin')),
@@ -11,7 +9,7 @@ create table if not exists public.enquiries (
   id uuid primary key default gen_random_uuid(),
   reference text not null unique default (
     'AC-' || to_char(timezone('utc', now()), 'YYMMDD') || '-' ||
-    upper(substr(encode(extensions.gen_random_bytes(4), 'hex'), 1, 8))
+    substr(upper(replace(gen_random_uuid()::text, '-', '')), 1, 8)
   ),
   name text not null check (char_length(name) between 2 and 100),
   email text not null check (char_length(email) between 5 and 254),
