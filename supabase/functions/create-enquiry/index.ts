@@ -1,9 +1,11 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
+const siteOrigin = Deno.env.get("SITE_ORIGIN") ?? "";
 const corsHeaders = {
-  "Access-Control-Allow-Origin": Deno.env.get("SITE_ORIGIN") ?? "*",
+  "Access-Control-Allow-Origin": siteOrigin || "null",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Vary": "Origin",
 };
 
 const json = (body: Record<string, unknown>, status = 200) =>
@@ -29,12 +31,19 @@ async function fingerprint(value: string) {
 }
 
 Deno.serve(async (request) => {
+  const requestOrigin = request.headers.get("Origin");
+  if (!siteOrigin || (requestOrigin && requestOrigin !== siteOrigin)) {
+    return json({ error: "The service origin is not authorised." }, 403);
+  }
   if (request.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (request.method !== "POST") return json({ error: "Method not allowed." }, 405);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!supabaseUrl || !serviceRoleKey) return json({ error: "The enquiry service is not configured." }, 503);
+
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
+  if (contentLength > 42 * 1024 * 1024) return json({ error: "The submission is too large. Reduce the photo sizes and try again." }, 413);
 
   let form: FormData;
   try {

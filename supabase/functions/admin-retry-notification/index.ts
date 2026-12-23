@@ -56,7 +56,7 @@ Deno.serve(async (request) => {
           `Phone: ${enquiry.phone}`, `Address: ${enquiry.address}`, `Postcode: ${enquiry.postcode || "Not supplied"}`,
           `Property: ${enquiry.property_type}`, `Issue: ${enquiry.issue_zone_id} — ${enquiry.issue_name}`,
           `Urgency: ${enquiry.urgency}`, `Message: ${enquiry.message || "No additional message"}`,
-        ].join("\\n"),
+        ].join("\n"),
         html: `<h2>Enquiry ${escapeText(enquiry.reference)}</h2><p>${escapeText(enquiry.name)} · ${escapeText(enquiry.phone)}</p><p>${escapeText(enquiry.email)}</p><p>${escapeText(enquiry.address)} · ${escapeText(enquiry.postcode || "")}</p><p>${escapeText(enquiry.property_type)} / ${escapeText(enquiry.issue_name)} / ${escapeText(enquiry.urgency)}</p><p>${escapeText(enquiry.message || "No additional details")}</p>`,
       }),
     });
